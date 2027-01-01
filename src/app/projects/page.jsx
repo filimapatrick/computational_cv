@@ -112,15 +112,15 @@ export default function ProjectsPage() {
       {/* 1. PAGE HEADER */}
       <motion.div variants={fadeInUp} className="space-y-4">
         <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-sky-500/10 text-sky-400 border border-sky-500/20">
+          <div className="p-2.5 rounded-xl bg-inset text-link border border-teal-500/20">
             <FaRocket className="text-xl" />
           </div>
           <div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-heading tracking-tight">
               Projects & Research Programs
             </h1>
-            <p className="text-xs sm:text-sm text-slate-400 font-medium">
-              Production software systems, open science infrastructure, and computational neuroscience studies
+            <p className="text-sm sm:text-base text-copy font-medium">
+              I lead and contribute to projects in scientific software, open data and computational neuroscience.
             </p>
           </div>
         </div>
@@ -131,8 +131,8 @@ export default function ProjectsPage() {
             onClick={() => setFilter('all')}
             className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all ${
               filter === 'all'
-                ? 'bg-sky-500 text-slate-950 shadow-md'
-                : 'bg-[#0F172A] text-slate-300 hover:bg-[#1E293B] border border-white/10'
+                ? 'bg-selected text-white shadow-md'
+                : 'bg-panel text-copy hover:bg-inset border border-divider'
             }`}
           >
             All Projects ({allProjects.length})
@@ -141,8 +141,8 @@ export default function ProjectsPage() {
             onClick={() => setFilter('software')}
             className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all ${
               filter === 'software'
-                ? 'bg-sky-500 text-slate-950 shadow-md'
-                : 'bg-[#0F172A] text-slate-300 hover:bg-[#1E293B] border border-white/10'
+                ? 'bg-selected text-white shadow-md'
+                : 'bg-panel text-copy hover:bg-inset border border-divider'
             }`}
           >
             Production Software ({softwarePlatforms.length})
@@ -151,8 +151,8 @@ export default function ProjectsPage() {
             onClick={() => setFilter('research')}
             className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all ${
               filter === 'research'
-                ? 'bg-sky-500 text-slate-950 shadow-md'
-                : 'bg-[#0F172A] text-slate-300 hover:bg-[#1E293B] border border-white/10'
+                ? 'bg-selected text-white shadow-md'
+                : 'bg-panel text-copy hover:bg-inset border border-divider'
             }`}
           >
             Computational & AI Research ({researchProjects.length})
@@ -168,46 +168,46 @@ export default function ProjectsPage() {
           return (
             <div
               key={index}
-              className="bg-[#0F172A]/80 backdrop-blur-md rounded-2xl p-6 border border-white/10 hover:border-white/20 transition-all flex flex-col justify-between space-y-5"
+              className="bg-panel backdrop-blur-md rounded-lg p-6 border border-divider hover:border-divider transition-all flex flex-col justify-between space-y-5"
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between gap-2 flex-wrap">
                   <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${
                     isResearch 
-                      ? 'text-indigo-300 bg-indigo-500/10 border-indigo-500/20' 
-                      : 'text-sky-300 bg-sky-500/10 border-sky-500/20'
+                      ? 'text-link bg-indigo-500/10 border-indigo-500/20'
+                      : 'text-link bg-inset border-teal-500/20'
                   }`}>
                     {item.category}
                   </span>
 
                   {item.status && (
-                    <span className="text-[11px] font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
+                    <span className="text-[11px] font-mono text-link bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
                       {item.status}
                     </span>
                   )}
                 </div>
 
-                <h2 className="text-lg sm:text-xl font-bold text-white leading-snug">
+                <h2 className="text-lg sm:text-xl font-bold text-heading leading-snug">
                   {item.title}
                 </h2>
 
                 {item.subtitle && (
-                  <p className="text-xs text-sky-300/90 font-medium">
+                  <p className="text-xs text-link font-medium">
                     {item.subtitle}
                   </p>
                 )}
 
-                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                <p className="text-sm sm:text-base text-copy leading-relaxed">
                   {item.summary}
                 </p>
               </div>
 
-              <div className="space-y-4 pt-3 border-t border-white/5">
+              <div className="space-y-4 pt-3 border-t border-divider">
                 <div className="flex flex-wrap gap-1.5">
                   {(item.techStack || []).map((t, tIdx) => (
                     <span
                       key={tIdx}
-                      className="bg-[#141E33] text-slate-300 px-2 py-0.5 rounded text-[11px] font-medium border border-white/5"
+                      className="bg-inset text-copy px-2 py-0.5 rounded text-[11px] font-medium border border-divider"
                     >
                       {t}
                     </span>
@@ -216,7 +216,7 @@ export default function ProjectsPage() {
 
                 <Link
                   href={item.link}
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-sky-400 hover:text-sky-300 transition-colors pt-1"
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-link hover:text-link transition-colors pt-1"
                 >
                   <span>{isResearch ? 'View Complete Research Architecture' : 'View Experience & Details'}</span>
                   <FaArrowRight className="text-[10px]" />

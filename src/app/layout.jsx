@@ -1,13 +1,16 @@
-import { Inter } from "next/font/google";
 import "./globals.css";
 import ClientLayout from "./client-layout";
 
-const inter = Inter({ subsets: ["latin"] });
+
+import { identity, leadership } from '../data/identity';
+
+const title = 'Patrick Filima | ' + identity;
+const description = 'Patrick Filima leads teams developing neuroimaging infrastructure and training researchers across Africa. His research examines brain structure and clinical MRI data in Nigeria.';
 
 export const metadata = {
-  title: "Patrick Filima - Research Software Engineer & Computational Neuroscientist",
-  description: "Personal portfolio of Patrick Filima, Research Software Engineer and Computational Neuroscientist building scientific computing platforms across neuroinformatics, FAIR data, and healthcare.",
-  keywords: "Patrick Filima, Research Software Engineer, Computational Neuroscience, Neuroinformatics, Brainlife.io, UT Austin, Oxford, React, Next.js, Python, BIDS, FAIR data, Scientific Computing",
+  title,
+  description,
+  keywords: "Patrick Filima, " + leadership + ", Computational Neuroscience, Neuroinformatics, Brainlife.io, UT Austin, Oxford, React, Next.js, Python, BIDS, FAIR data, Scientific Computing",
   authors: [{ name: "Patrick Filima" }],
   creator: "Patrick Filima",
   publisher: "Patrick Filima",
@@ -18,8 +21,8 @@ export const metadata = {
     apple: '/patrick.jpeg',
   },
   openGraph: {
-    title: "Patrick Filima - Research Software Engineer & Computational Neuroscientist",
-    description: "Personal portfolio of Patrick Filima, showcasing scientific software platforms, brain morphometry research, Brainlife.io observability tools, and African Brain Data Network infrastructure.",
+    title,
+    description,
     url: "https://patrickfilima.com",
     siteName: "Patrick Filima Portfolio",
     images: [
@@ -35,8 +38,8 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Patrick Filima - Research Software Engineer & Computational Neuroscientist",
-    description: "Personal portfolio of Patrick Filima, showcasing scientific software platforms, brain morphometry research, and neuroinformatics infrastructure.",
+    title,
+    description,
     images: ["/patrick.jpeg"],
     creator: "@patrickfilima",
   },
@@ -49,7 +52,7 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={inter.className} suppressHydrationWarning>
+      <body suppressHydrationWarning>
         <ClientLayout>{children}</ClientLayout>
       </body>
     </html>

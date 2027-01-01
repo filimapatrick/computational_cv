@@ -28,6 +28,15 @@ const staggerContainer = {
 
 const skillCategories = [
   {
+    title: "Research & Technology Leadership",
+    icon: FaCompass,
+    description: "Coordinating scientific priorities, software delivery and researcher training.",
+    groups: [
+      { name: "Programme delivery", skills: ["Fellowship review", "Reviewer coordination", "Product planning"] },
+      { name: "Research teams", skills: ["Technical leadership", "Workshop facilitation", "Research mentorship"] }
+    ]
+  },
+  {
     title: "Software Engineering & Architecture",
     icon: FaCode,
     description: "Building resilient web, mobile, and cloud software for scientific and enterprise use cases.",
@@ -119,25 +128,25 @@ export default function SkillsPage() {
       {/* 1. HEADER */}
       <motion.div variants={fadeInUp} className="space-y-4">
         <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-sky-500/10 text-sky-400 border border-sky-500/20">
+          <div className="p-2.5 rounded-xl bg-inset text-link border border-teal-500/20">
             <FaTools className="text-xl" />
           </div>
           <div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-              Technical Stack & Competencies
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-heading tracking-tight">
+              Leadership & Technical Skills
             </h1>
-            <p className="text-xs sm:text-sm text-slate-400 font-medium">
-              Software engineering, neuroinformatics toolchains, observability, and medical AI
+            <p className="text-sm sm:text-base text-copy font-medium">
+              Research programme delivery, scientific software and computational neuroscience
             </p>
           </div>
         </div>
 
-        <div className="bg-[#0F172A]/80 p-6 sm:p-8 rounded-2xl border border-white/10 space-y-3">
-          <p className="text-slate-200 text-base sm:text-lg leading-relaxed font-medium">
-            My skill set reflects an active cross-disciplinary practice combining hands-on software development with specialized computational neuroscience toolchains.
+        <div className="bg-panel p-6 sm:p-8 rounded-lg border border-divider space-y-3">
+          <p className="text-heading text-base sm:text-lg leading-relaxed font-medium">
+            I lead teams from defining a research problem through building software and training people to use it.
           </p>
-          <p className="text-slate-300 text-xs sm:text-sm leading-relaxed">
-            Rather than generalist keywords, these tools represent technologies I use daily to build production scientific software, process clinical MRI data, and deploy cloud observability systems.
+          <p className="text-copy text-sm sm:text-base leading-relaxed">
+            My hands-on work includes analysing MRI scans, developing web and mobile applications, and monitoring distributed computing jobs.
           </p>
         </div>
       </motion.div>
@@ -150,17 +159,17 @@ export default function SkillsPage() {
             <motion.div
               key={index}
               variants={fadeInUp}
-              className="bg-[#0F172A]/80 rounded-2xl p-6 sm:p-7 border border-white/10 space-y-5"
+              className="bg-panel rounded-lg p-6 sm:p-7 border border-divider space-y-5"
             >
-              <div className="flex items-start gap-3 pb-3 border-b border-white/10">
-                <div className="p-2.5 rounded-xl bg-white/5 text-sky-400 border border-white/5 shrink-0 mt-0.5">
+              <div className="flex items-start gap-3 pb-3 border-b border-divider">
+                <div className="p-2.5 rounded-xl bg-inset text-link border border-divider shrink-0 mt-0.5">
                   <CatIcon className="text-xl" />
                 </div>
                 <div>
-                  <h2 className="text-lg sm:text-xl font-bold text-white">
+                  <h2 className="text-lg sm:text-xl font-bold text-heading">
                     {category.title}
                   </h2>
-                  <p className="text-xs text-slate-400 mt-0.5">
+                  <p className="text-xs text-copy mt-0.5">
                     {category.description}
                   </p>
                 </div>
@@ -168,15 +177,15 @@ export default function SkillsPage() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                 {category.groups.map((group, gIdx) => (
-                  <div key={gIdx} className="bg-[#141E33]/60 p-4 rounded-xl border border-white/5 space-y-2.5">
-                    <span className="text-xs font-bold text-sky-400 uppercase tracking-wider block">
+                  <div key={gIdx} className="bg-inset p-4 rounded-xl border border-divider space-y-2.5">
+                    <span className="text-xs font-bold text-link uppercase tracking-wider block">
                       {group.name}
                     </span>
                     <div className="flex flex-wrap gap-1.5">
                       {group.skills.map((skill, sIdx) => (
                         <span
                           key={sIdx}
-                          className="bg-[#0F172A] text-slate-200 px-2.5 py-1 rounded-md text-xs font-medium border border-white/5"
+                          className="bg-panel text-heading px-2.5 py-1 rounded-md text-xs font-medium border border-divider"
                         >
                           {skill}
                         </span>

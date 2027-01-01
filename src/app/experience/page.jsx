@@ -40,7 +40,7 @@ const experiences = [
     title: 'Research Software Engineer',
     location: 'Remote / Austin, TX',
     period: '2025 – Present',
-    badgeColor: 'text-sky-300 bg-sky-500/10 border-sky-500/20',
+    badgeColor: 'text-link bg-inset border-teal-500/20',
     icon: FaBrain,
     context: `Brainlife.io is a free, cloud-based platform for reproducible neuroimaging analysis, enabling researchers worldwide to run standardized workflows across distributed high-performance computing (HPC) and cloud clusters.
 
@@ -90,7 +90,7 @@ My role centers on building tools that improve platform observability, researche
     title: 'Neuroinformatics & Technical Product Lead',
     location: 'Remote / Pan-African',
     period: '2023 – Present',
-    badgeColor: 'text-emerald-300 bg-emerald-500/10 border-emerald-500/20',
+    badgeColor: 'text-link bg-emerald-500/10 border-emerald-500/20',
     icon: FaGlobeAfrica,
     context: `The African Brain Data Network builds research infrastructure, training programs, and digital platforms to strengthen neuroscience and data governance across Africa.
 
@@ -138,7 +138,7 @@ I lead the technical development of digital platforms used by researchers, fello
     title: 'Technical Product Lead',
     location: 'Remote / Port Harcourt, Nigeria',
     period: '2025 – Present',
-    badgeColor: 'text-indigo-300 bg-indigo-500/10 border-indigo-500/20',
+    badgeColor: 'text-link bg-indigo-500/10 border-indigo-500/20',
     icon: FaBrain,
     context: `Leading the digital infrastructure for a neuroscience collaboration platform designed to improve scientific communication, resource sharing, and FAIR research practices across regional laboratories.`,
     stakeholders: ['Lab Directors', 'Neuroscience Researchers', 'Institutional Partners'],
@@ -168,7 +168,7 @@ I lead the technical development of digital platforms used by researchers, fello
     title: 'Technical Product Lead',
     location: 'Remote / Egypt & MENA',
     period: '2026 – Present',
-    badgeColor: 'text-amber-300 bg-amber-500/10 border-amber-500/20',
+    badgeColor: 'text-link bg-amber-500/10 border-amber-500/20',
     icon: FaGlobeAfrica,
     context: `Leading development of the Egyptian Neuroscience Network platform supporting more than 2,100 researchers, clinicians, educators, and students across Egypt and the MENA region.`,
     stakeholders: ['Researchers', 'Clinicians', 'Educators', 'Neuroscience Students'],
@@ -198,7 +198,7 @@ I lead the technical development of digital platforms used by researchers, fello
     title: 'Software Engineer',
     location: 'Remote / Netherlands & Malaysia',
     period: '2022 – 2024',
-    badgeColor: 'text-blue-300 bg-blue-500/10 border-blue-500/20',
+    badgeColor: 'text-link bg-blue-500/10 border-blue-500/20',
     icon: FaBuilding,
     context: `Developed commercial web and mobile applications for international startups and enterprise clients in cross-functional agile teams.`,
     stakeholders: ['Product Managers', 'UI/UX Designers', 'Enterprise Clients'],
@@ -236,25 +236,25 @@ export default function Experience() {
       {/* 1. HEADER */}
       <motion.div variants={fadeInUp} className="space-y-4">
         <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-sky-500/10 text-sky-400 border border-sky-500/20">
+          <div className="p-2.5 rounded-xl bg-inset text-link border border-teal-500/20">
             <FaBriefcase className="text-xl" />
           </div>
           <div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-              Experience & Engineering Track Record
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-heading tracking-tight">
+              Leadership & Experience
             </h1>
-            <p className="text-xs sm:text-sm text-slate-400 font-medium">
-              Research software engineering, platform observability, and digital health
+            <p className="text-sm sm:text-base text-copy font-medium">
+              Research programmes, scientific software and digital health
             </p>
           </div>
         </div>
 
-        <div className="bg-[#0F172A]/80 p-6 sm:p-8 rounded-2xl border border-white/10 space-y-3">
-          <p className="text-slate-200 text-base sm:text-lg leading-relaxed font-medium">
-            I design and build software systems for scientific research and healthcare organizations.
+        <div className="bg-panel p-6 sm:p-8 rounded-lg border border-divider space-y-3">
+          <p className="text-heading text-base sm:text-lg leading-relaxed font-medium">
+            I bring researchers, engineers and programme teams together to build tools for scientific research and healthcare.
           </p>
-          <p className="text-slate-300 text-xs sm:text-sm leading-relaxed">
-            My experience spans full-stack web and mobile development, distributed pipeline monitoring, telemetry integration with Elasticsearch, and leading digital platforms for pan-African research networks.
+          <p className="text-copy text-sm sm:text-base leading-relaxed">
+            At the African Brain Data Network, I led development of a fellowship review platform for more than 1,000 applicants across 50 countries. At Brainlife.io, I built tools to help researchers track analyses and diagnose failures.
           </p>
         </div>
       </motion.div>
@@ -267,45 +267,45 @@ export default function Experience() {
           return (
             <motion.div key={jobIndex} variants={fadeInUp} className="space-y-5">
               {/* Job Card Header */}
-              <div className="bg-[#0F172A]/80 rounded-2xl p-6 sm:p-7 border border-white/10 space-y-5">
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-white/10">
+              <div className="bg-panel rounded-lg p-6 sm:p-7 border border-divider space-y-5">
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-divider">
                   <div className="space-y-1">
                     <div className="flex items-center gap-2">
                       <span className={`px-2.5 py-0.5 rounded-full text-xs font-semibold border ${job.badgeColor}`}>
                         {job.company}
                       </span>
                     </div>
-                    <h2 className="text-xl sm:text-2xl font-bold text-white flex items-center gap-2.5">
-                      <JobIcon className="text-sky-400 text-lg shrink-0" />
+                    <h2 className="text-xl sm:text-2xl font-bold text-heading flex items-center gap-2.5">
+                      <JobIcon className="text-link text-lg shrink-0" />
                       {job.title}
                     </h2>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-3 text-xs text-slate-300">
-                    <span className="flex items-center gap-1.5 bg-[#141E33] px-2.5 py-1 rounded-md border border-white/5">
-                      <FaMapMarkerAlt className="text-sky-400" />
+                  <div className="flex flex-wrap items-center gap-3 text-xs text-copy">
+                    <span className="flex items-center gap-1.5 bg-inset px-2.5 py-1 rounded-md border border-divider">
+                      <FaMapMarkerAlt className="text-link" />
                       {job.location}
                     </span>
-                    <span className="flex items-center gap-1.5 bg-[#141E33] px-2.5 py-1 rounded-md border border-white/5 font-mono text-sky-300">
-                      <FaCalendarAlt className="text-sky-400" />
+                    <span className="flex items-center gap-1.5 bg-inset px-2.5 py-1 rounded-md border border-divider font-mono text-link">
+                      <FaCalendarAlt className="text-link" />
                       {job.period}
                     </span>
                   </div>
                 </div>
 
                 {/* Organization Context */}
-                <div className="text-xs sm:text-sm text-slate-300 leading-relaxed whitespace-pre-line bg-[#141E33]/50 p-4 rounded-xl border border-white/5">
+                <div className="text-sm sm:text-base text-copy leading-relaxed whitespace-pre-line bg-inset p-4 rounded-xl border border-divider">
                   {job.context}
                 </div>
 
                 {/* Stakeholder tags */}
                 {job.stakeholders && (
                   <div className="flex flex-wrap items-center gap-2 pt-1">
-                    <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
+                    <span className="text-[11px] font-semibold text-copy uppercase tracking-wider">
                       Collaborators:
                     </span>
                     {job.stakeholders.map((sh, shIdx) => (
-                      <span key={shIdx} className="bg-white/5 text-slate-300 px-2 py-0.5 rounded text-[11px] border border-white/5">
+                      <span key={shIdx} className="bg-inset text-copy px-2 py-0.5 rounded text-[11px] border border-divider">
                         {sh}
                       </span>
                     ))}
@@ -314,32 +314,32 @@ export default function Experience() {
 
                 {/* Flagship Projects */}
                 {job.flagshipProjects && (
-                  <div className="space-y-4 pt-2 border-t border-white/10">
-                    <span className="text-xs font-semibold text-sky-400 uppercase tracking-wider block">
+                  <div className="space-y-4 pt-2 border-t border-divider">
+                    <span className="text-xs font-semibold text-link uppercase tracking-wider block">
                       Key Software Contributions
                     </span>
 
                     <div className="space-y-4">
                       {job.flagshipProjects.map((project, pIndex) => (
-                        <div key={pIndex} className="bg-[#141E33]/70 p-5 rounded-xl border border-white/5 space-y-3">
+                        <div key={pIndex} className="bg-inset p-5 rounded-xl border border-divider space-y-3">
                           <div>
-                            <h3 className="text-base font-bold text-white">{project.name}</h3>
-                            <p className="text-xs text-sky-300 font-medium">{project.tagline}</p>
+                            <h3 className="text-base font-bold text-heading">{project.name}</h3>
+                            <p className="text-xs text-link font-medium">{project.tagline}</p>
                           </div>
 
-                          <p className="text-xs text-slate-300 leading-relaxed">
+                          <p className="text-xs text-copy leading-relaxed">
                             {project.context}
                           </p>
 
                           {/* Technical Execution */}
                           <div className="space-y-1.5 pt-1">
-                            <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+                            <span className="text-[11px] font-bold text-copy uppercase tracking-wider block">
                               Technical Implementation:
                             </span>
-                            <ul className="space-y-1 text-xs text-slate-300">
+                            <ul className="space-y-1 text-xs text-copy">
                               {project.technicalContributions.map((tc, tcIdx) => (
                                 <li key={tcIdx} className="flex items-start gap-2">
-                                  <FaCheckCircle className="text-sky-400 text-[10px] mt-1 shrink-0" />
+                                  <FaCheckCircle className="text-link text-[10px] mt-1 shrink-0" />
                                   <span>{tc}</span>
                                 </li>
                               ))}
@@ -347,11 +347,11 @@ export default function Experience() {
                           </div>
 
                           {/* Outcomes */}
-                          <div className="space-y-1.5 pt-2 border-t border-white/5">
-                            <span className="text-[11px] font-bold text-emerald-400 uppercase tracking-wider block">
+                          <div className="space-y-1.5 pt-2 border-t border-divider">
+                            <span className="text-[11px] font-bold text-link uppercase tracking-wider block">
                               Outcomes & System Impact:
                             </span>
-                            <ul className="space-y-1 text-xs text-slate-300">
+                            <ul className="space-y-1 text-xs text-copy">
                               {project.outcomes.map((oc, ocIdx) => (
                                 <li key={ocIdx} className="flex items-start gap-2">
                                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 mt-1.5 shrink-0" />
@@ -368,13 +368,13 @@ export default function Experience() {
 
                 {/* Technologies used */}
                 {job.groupedTechnologies && (
-                  <div className="pt-2 border-t border-white/10 space-y-2">
-                    <span className="text-[11px] text-slate-400 font-semibold uppercase tracking-wider block">
+                  <div className="pt-2 border-t border-divider space-y-2">
+                    <span className="text-[11px] text-copy font-semibold uppercase tracking-wider block">
                       Stack & Tools:
                     </span>
                     <div className="flex flex-wrap gap-1.5">
                       {Object.values(job.groupedTechnologies).flat().map((tech, tIdx) => (
-                        <span key={tIdx} className="bg-sky-500/10 text-sky-300 px-2 py-0.5 rounded text-[11px] font-medium border border-sky-500/20">
+                        <span key={tIdx} className="bg-inset text-link px-2 py-0.5 rounded text-[11px] font-medium border border-teal-500/20">
                           {tech}
                         </span>
                       ))}

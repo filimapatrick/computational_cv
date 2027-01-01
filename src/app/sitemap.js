@@ -4,7 +4,7 @@ export default function sitemap() {
   // Define all your routes
   const routes = [
     '',
-    '/about',
+    '/about', '/speaking',
     '/experience',
     '/education',
     '/projects',

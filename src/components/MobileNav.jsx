@@ -1,5 +1,7 @@
 'use client';
 
+import { identity } from '../data/identity';
+
 import { FaBars, FaTimes } from 'react-icons/fa';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -48,8 +50,8 @@ export default function MobileNav({ isOpen, setIsOpen, navItems, contactLinks })
                   />
                 </div>
                 <h1 className="text-sm font-bold text-white tracking-tight">Patrick Filima</h1>
-                <p className="text-[11px] text-sky-400 font-medium">Research Software Engineer</p>
-                <p className="text-[10px] text-indigo-300 font-medium">Computational Neuroscientist</p>
+                <p className="text-[11px] text-sky-400 font-medium">{identity}</p>
+                <p className="text-[10px] text-indigo-300 font-medium">{discipline}</p>
               </div>
 
               <div className="space-y-1 my-2">

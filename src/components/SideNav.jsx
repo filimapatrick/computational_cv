@@ -1,5 +1,7 @@
 'use client';
 
+import { leadership, discipline } from '../data/identity';
+
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
@@ -63,8 +65,8 @@ export default function SideNav() {
               Patrick Filima
             </h1>
             <div className="text-[11px] text-slate-400 font-medium mt-0.5 leading-tight space-y-0.5">
-              <p className="text-sky-400">Research Software Engineer</p>
-              <p className="text-indigo-300">Computational Neuroscientist</p>
+              <p className="text-sky-400">{leadership}</p>
+              <p className="text-indigo-300">{discipline}</p>
             </div>
           </Link>
 

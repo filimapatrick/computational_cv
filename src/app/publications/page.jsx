@@ -1,5 +1,6 @@
 'use client';
 
+import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -181,7 +182,73 @@ const publications = [
   }
 ];
 
+const kigali = {
+  event: 'African Brain Data Science Academy',
+  location: 'Kigali, Rwanda',
+  role: 'Workshop Facilitator',
+  type: 'Workshop',
+  year: '2026'
+};
+
 const talksAndPresentations = [
+  {
+    ...kigali,
+    title: 'Connecting African Neuroimaging with Global Research Opportunities',
+    location: 'Kigali, Rwanda · 4 December 2026',
+    type: 'OxCIN engagement',
+    role: 'Speaker',
+    description: 'Introduced opportunities for African neuroimaging researchers to collaborate and train through OxCIN ahead of Professor Saad Jbabdi’s online presentation.',
+    image: '/talks/kigali-oxcin.webp',
+    additional: ['/talks/kigali-oxcin-session.webp'],
+    topics: ['OxCIN', 'African Brain Data Network']
+  },
+  {
+    ...kigali,
+    title: 'From Raw MRI to BIDS',
+    image: '/talks/kigali-ezbids.webp',
+    description: 'Led 18 participants through using ezBIDS to organise MRI data according to the Brain Imaging Data Structure (BIDS).',
+    topics: ['ezBIDS', 'BIDS', 'MRI']
+  },
+  {
+    ...kigali,
+    title: 'Open Science in African Neuroscience',
+    location: 'Kigali, Rwanda · 4 December 2026',
+    image: '/talks/kigali-osf.webp',
+    additional: ['/talks/kigali-osf-session.webp', '/talks/kigali-osf-audience.webp'],
+    description: 'Presented the Open Science Framework (OSF) as a tool for transparent research and international collaboration.',
+    topics: ['OSF', 'Open Science']
+  },
+  {
+    ...kigali,
+    title: 'Running Neuroimaging Workflows on brainlife.io',
+    image: '/talks/kigali-brainlife.webp',
+    description: 'Guided participants through running workflows on brainlife.io and demonstrated Brainlife Mobile.',
+    topics: ['brainlife.io', 'Brainlife Mobile']
+  },
+  {
+    year: '2026',
+    title: 'What Survives the Blur?',
+    image: '/talks/oxcin-blur.webp',
+    event: 'OxCIN Symposium, University of Oxford',
+    location: 'Oxford, UK',
+    type: 'Symposium',
+    role: 'Speaker',
+    topics: ['Neuroimaging']
+  },
+  {
+    year: '2026',
+    id: 'oxcin-bayesian',
+    image: '/talks/bayesian-slide.webp',
+    additional: ['/talks/bayesian-seminar.webp'],
+    ratios: ['2450 / 1316', '1263 / 349'],
+    imageAlt: ['Title slide for Patrick Filima’s Bayesian brain morphometry presentation', 'Patrick Filima joining the Oxford seminar room online'],
+    title: 'Bayesian Hierarchical Modeling of Brain Morphometry Across Neurological Disorders in Nigeria',
+    event: 'OxCIN Global Scholars, University of Oxford',
+    location: 'Online · 13 May 2026',
+    role: 'Speaker',
+    type: 'Work-in-progress seminar',
+    topics: ['Bayesian modelling', 'Brain morphometry', 'Nigeria']
+  },
   {
     year: '2026',
     title: 'EEG Monitoring, Live Neurofeedback & Brain-Computer Interfaces (BCI) in Low-Resource Settings',
@@ -189,7 +256,7 @@ const talksAndPresentations = [
     location: 'University of Port Harcourt, Nigeria (March 27, 2026)',
     role: 'Keynote Speaker & Live Demonstration Lead',
     type: 'Keynote & Live Demo',
-    badgeColor: 'text-indigo-300 bg-indigo-500/10 border-indigo-500/20',
+    badgeColor: 'text-link bg-indigo-500/10 border-indigo-500/20',
     image: '/talks/ANR_BAW.png',
     description: 'Delivered an invited keynote presentation and live EEG signal demonstration exploring real-time neurofeedback and Brain-Computer Interface (BCI) device translation in Sub-Saharan African healthcare settings.',
     topics: ['Brain-Computer Interfaces (BCI)', 'EEG Monitoring', 'Live Neurofeedback', 'ANR Lab UniPort', 'BAW 2026']
@@ -201,7 +268,7 @@ const talksAndPresentations = [
     location: 'Lagos, Nigeria',
     role: 'Lead Technical Instructor',
     type: 'Technical Workshop',
-    badgeColor: 'text-sky-300 bg-sky-500/10 border-sky-500/20',
+    badgeColor: 'text-link bg-inset border-teal-500/20',
     image: '/talks/lagos_2025.png',
     description: 'Hands-on technical training for African Brain Data Network participants on loading NIfTI neuroimaging data with Nibabel, manipulating multi-dimensional MRI arrays in NumPy, and implementing 3D visualization strategies.',
     topics: ['Scientific Python', 'Nibabel & NumPy', 'MRI Inspection', 'Neuroimaging Data']
@@ -213,7 +280,7 @@ const talksAndPresentations = [
     location: 'Kenya (Dec 2024)',
     role: 'Technical Instructor',
     type: 'International Workshop',
-    badgeColor: 'text-purple-300 bg-purple-500/10 border-purple-500/20',
+    badgeColor: 'text-link bg-purple-500/10 border-purple-500/20',
     image: '/talks/kenya_2024.jpg',
     description: 'Practical training on core Python scientific libraries (NumPy, SciPy, Matplotlib), automated pipeline scripting, and containerized computational environments.',
     topics: ['Scientific Python', 'Neuroinformatics', 'Workflow Automation', 'ABDN Kenya']
@@ -225,7 +292,7 @@ const talksAndPresentations = [
     location: 'Port Harcourt, Nigeria (March 22, 2024)',
     role: 'Invited Speaker & Panelist',
     type: 'Symposium Lecture',
-    badgeColor: 'text-emerald-300 bg-emerald-500/10 border-emerald-500/20',
+    badgeColor: 'text-link bg-emerald-500/10 border-emerald-500/20',
     image: '/talks/ignatius_ajuru_2024.jpg',
     description: 'Invited lecture to Computer Science faculty and students on modern neuroimaging toolchains, open-source scientific software, and computational research pathways.',
     topics: ['Software Tools', 'Neuroimaging Research', 'Computer Science', 'Open Science']
@@ -237,7 +304,7 @@ const talksAndPresentations = [
     location: 'Virtual / Regional Summit',
     role: 'Keynote Speaker',
     type: 'Keynote Talk',
-    badgeColor: 'text-amber-300 bg-amber-500/10 border-amber-500/20',
+    badgeColor: 'text-link bg-amber-500/10 border-amber-500/20',
     image: '/talks/african_brain_data_fair.jpg',
     description: 'Presented strategic architectures for establishing open African brain data repositories adhering to FAIR principles (Findable, Accessible, Interoperable, Reusable) and BIDS standards.',
     topics: ['FAIR Data Principles', 'BIDS Architecture', 'Data Governance', 'Open Science']
@@ -247,11 +314,12 @@ const talksAndPresentations = [
 const mainTabs = [
   { id: 'all', label: 'All Scholarly Output', icon: FaLayerGroup },
   { id: 'publications', label: 'Peer-Reviewed Articles', icon: FaNewspaper, count: publications.length },
-  { id: 'talks', label: 'Keynotes & Workshops', icon: FaMicrophone, count: talksAndPresentations.length }
+  { id: 'talks', label: 'Talks, Keynotes & Engagements', icon: FaMicrophone, count: talksAndPresentations.length }
 ];
 
 export default function Publications() {
-  const [activeTab, setActiveTab] = useState('all');
+  const speaking = usePathname() === '/speaking';
+  const [activeTab, setActiveTab] = useState(speaking ? 'talks' : 'all');
   const [selectedYear, setSelectedYear] = useState('All');
 
   const filteredPublications = publications.filter(pub =>
@@ -272,35 +340,37 @@ export default function Publications() {
       {/* 1. HEADER */}
       <motion.div variants={fadeInUp} className="space-y-4">
         <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-sky-500/10 text-sky-400 border border-sky-500/20">
+          <div className="p-2.5 rounded-xl bg-inset text-link border border-teal-500/20">
             <FaBook className="text-xl" />
           </div>
           <div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-              Publications, Datasets & Talks
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-heading tracking-tight">
+              {speaking ? 'Speaking & Workshops' : 'Publications, Datasets & Talks'}
             </h1>
-            <p className="text-xs sm:text-sm text-slate-400 font-medium">
-              Peer-reviewed papers in Nature Scientific Data, Frontiers in Neuroinformatics, and international workshops
+            <p className="text-sm sm:text-base text-copy font-medium">
+              {speaking ? 'Training, lectures and scientific exchange' : 'Computational neuroscience, brain morphometry and open data'}
             </p>
           </div>
         </div>
 
-        <div className="bg-[#0F172A]/80 p-6 sm:p-8 rounded-2xl border border-white/10 space-y-3">
-          <p className="text-slate-200 text-base sm:text-lg leading-relaxed font-medium">
-            Scholarly publications spanning computational neuroscience, FAIR neuroinformatics datasets, brain morphometry, and clinical research.
+        <div className="bg-panel p-6 sm:p-8 rounded-lg border border-divider space-y-3">
+          <p className="text-heading text-base sm:text-lg leading-relaxed font-medium">
+            {speaking
+              ? 'I teach researchers how to organise MRI data, run reproducible analyses and share their work. My talks also cover my research on brain structure in Nigeria.'
+              : 'My publications and datasets document studies of brain structure, clinical imaging and methods for sharing African neuroscience data.'}
           </p>
           <div className="flex flex-wrap gap-2 pt-1 text-xs">
-            <span className="bg-sky-500/10 text-sky-300 px-3 py-1 rounded-md border border-sky-500/20 font-semibold">
+            <span className="bg-inset text-link px-3 py-1 rounded-md border border-teal-500/20 font-semibold">
               16 Peer-Reviewed Items
             </span>
-            <span className="bg-indigo-500/10 text-indigo-300 px-3 py-1 rounded-md border border-indigo-500/20 font-semibold">
+            <span className="bg-indigo-500/10 text-link px-3 py-1 rounded-md border border-indigo-500/20 font-semibold">
               Nature Scientific Data
             </span>
-            <span className="bg-purple-500/10 text-purple-300 px-3 py-1 rounded-md border border-purple-500/20 font-semibold">
+            <span className="bg-purple-500/10 text-link px-3 py-1 rounded-md border border-purple-500/20 font-semibold">
               Frontiers in Neuroinformatics
             </span>
-            <span className="bg-emerald-500/10 text-emerald-300 px-3 py-1 rounded-md border border-emerald-500/20 font-semibold">
-              5 Invited Keynotes & Workshops
+            <span className="bg-emerald-500/10 text-link px-3 py-1 rounded-md border border-emerald-500/20 font-semibold">
+              {talksAndPresentations.length} Talks, Keynotes & Engagements
             </span>
           </div>
         </div>
@@ -308,7 +378,7 @@ export default function Publications() {
 
       {/* 2. TABS & YEAR FILTER */}
       <motion.div variants={fadeInUp} className="space-y-3">
-        <div className="flex items-center gap-2 p-1 bg-[#0F172A] rounded-xl border border-white/10 overflow-x-auto">
+        <div className="flex items-center gap-2 p-1 bg-panel rounded-xl border border-divider overflow-x-auto">
           {mainTabs.map((tab) => {
             const TabIcon = tab.icon;
             const isActive = activeTab === tab.id;
@@ -318,15 +388,15 @@ export default function Publications() {
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-semibold transition-all shrink-0 ${
                   isActive
-                    ? 'bg-sky-500 text-slate-950 shadow-sm'
-                    : 'text-slate-400 hover:text-white hover:bg-white/5'
+                    ? 'bg-selected text-white shadow-sm'
+                    : 'text-copy hover:text-heading hover:bg-inset'
                 }`}
               >
-                <TabIcon className={isActive ? 'text-slate-950' : 'text-slate-400'} />
+                <TabIcon className={isActive ? 'text-heading' : 'text-copy'} />
                 <span>{tab.label}</span>
                 {tab.count !== undefined && (
                   <span className={`px-1.5 py-0.2 rounded text-[10px] font-bold ${
-                    isActive ? 'bg-slate-950/20 text-slate-950' : 'bg-white/10 text-slate-400'
+                    isActive ? 'bg-inset text-heading' : 'bg-inset text-copy'
                   }`}>
                     {tab.count}
                   </span>
@@ -337,7 +407,7 @@ export default function Publications() {
         </div>
 
         {/* Year Filter */}
-        <div className="flex items-center gap-2 text-xs text-slate-400 pt-1 flex-wrap">
+        <div className="flex items-center gap-2 text-xs text-copy pt-1 flex-wrap">
           <span className="font-semibold uppercase tracking-wider text-[11px]">Filter Year:</span>
           {['All', '2026', '2025', '2024', '2023', '2019'].map((yr) => (
             <button
@@ -345,8 +415,8 @@ export default function Publications() {
               onClick={() => setSelectedYear(yr)}
               className={`px-2.5 py-1 rounded-md text-xs font-medium transition-all ${
                 selectedYear === yr
-                  ? 'bg-sky-500/20 text-sky-300 border border-sky-500/30'
-                  : 'bg-[#0F172A] text-slate-400 hover:text-white border border-white/5'
+                  ? 'bg-inset text-link border border-teal-500/30'
+                  : 'bg-panel text-copy hover:text-heading border border-divider'
               }`}
             >
               {yr}
@@ -358,9 +428,9 @@ export default function Publications() {
       {/* 3. PEER-REVIEWED ARTICLES */}
       {(activeTab === 'all' || activeTab === 'publications') && (
         <motion.section variants={fadeInUp} className="space-y-6">
-          <div className="border-b border-white/10 pb-2 flex items-center justify-between">
-            <h2 className="text-xl font-bold text-white flex items-center gap-2">
-              <FaNewspaper className="text-sky-400 text-base" />
+          <div className="border-b border-divider pb-2 flex items-center justify-between">
+            <h2 className="text-xl font-bold text-heading flex items-center gap-2">
+              <FaNewspaper className="text-link text-base" />
               Peer-Reviewed Publications ({filteredPublications.length})
             </h2>
           </div>
@@ -369,32 +439,32 @@ export default function Publications() {
             {filteredPublications.map((pub, index) => (
               <div
                 key={index}
-                className="bg-[#0F172A]/80 rounded-2xl p-5 sm:p-6 border border-white/10 hover:border-white/20 transition-all space-y-3"
+                className="bg-panel rounded-lg p-5 sm:p-6 border border-divider hover:border-divider transition-all space-y-3"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white/5 text-slate-300 border border-white/10">
+                    <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-inset text-copy border border-divider">
                       {pub.type} • {pub.category}
                     </span>
                     {pub.highlightBadge && (
-                      <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-500/15 text-sky-300 border border-sky-500/30">
+                      <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-inset text-link border border-teal-500/30">
                         {pub.highlightBadge}
                       </span>
                     )}
                   </div>
-                  <span className="text-xs font-mono text-slate-400 bg-white/5 px-2 py-0.5 rounded border border-white/5">
+                  <span className="text-xs font-mono text-copy bg-inset px-2 py-0.5 rounded border border-divider">
                     {pub.monthYear}
                   </span>
                 </div>
 
                 <div className="space-y-1">
-                  <h3 className="text-base sm:text-lg font-bold text-white leading-snug">
+                  <h3 className="text-base sm:text-lg font-bold text-heading leading-snug">
                     {pub.title}
                   </h3>
-                  <p className="text-xs text-slate-300 font-medium">
+                  <p className="text-xs text-copy font-medium">
                     {pub.authors}
                   </p>
-                  <p className="text-xs text-sky-400 font-semibold pt-0.5">
+                  <p className="text-xs text-link font-semibold pt-0.5">
                     {pub.journal}
                   </p>
                 </div>
@@ -407,70 +477,68 @@ export default function Publications() {
       {/* 4. KEYNOTES, TALKS & WORKSHOPS */}
       {(activeTab === 'all' || activeTab === 'talks') && (
         <motion.section variants={fadeInUp} className="space-y-6">
-          <div className="border-b border-white/10 pb-2">
-            <h2 className="text-xl font-bold text-white flex items-center gap-2">
-              <FaMicrophone className="text-indigo-400 text-base" />
-              Invited Talks, Keynotes & Workshops ({filteredTalks.length})
+          <div className="border-b border-divider pb-2">
+            <h2 className="text-xl font-bold text-heading flex items-center gap-2">
+              <FaMicrophone className="text-link text-base" />
+              Talks, Keynotes & Engagements ({filteredTalks.length})
             </h2>
           </div>
 
           <div className="space-y-6">
-            {filteredTalks.map((talk, index) => (
+            {filteredTalks.map((talk) => (
               <div
-                key={index}
-                className="bg-[#0F172A]/80 rounded-2xl p-6 border border-white/10 space-y-5"
+                key={talk.title} id={talk.id}
+                className="bg-panel rounded-lg p-6 border border-divider space-y-5"
               >
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
                   
-                  {/* Photo Container */}
-                  <div className="lg:col-span-5 relative w-full h-[240px] sm:h-[280px] rounded-xl overflow-hidden border border-white/10 bg-[#0B1120] flex items-center justify-center p-2">
-                    <Image
-                      src={talk.image}
-                      alt={talk.title}
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 400px"
-                      className="object-contain"
-                    />
-                    <span className="absolute bottom-2 left-2 bg-[#0F172A]/90 text-sky-300 px-2.5 py-0.5 rounded text-[11px] font-mono border border-white/10">
-                      {talk.year}
-                    </span>
-                  </div>
-
-                  {/* Details */}
-                  <div className="lg:col-span-7 space-y-3">
+                  {talk.image && (
+                    <div className={talk.ratios ? "lg:col-span-5 grid gap-2" : "lg:col-span-5 flex gap-2"}>
+                      {[talk.image, ...(talk.additional || [])].map((src, i) => (
+                        <a key={src} href={src} target="_blank" rel="noopener noreferrer"
+                          className="relative flex-1 min-w-0 rounded-lg overflow-hidden bg-inset"
+                          style={{ aspectRatio: talk.ratios?.[i] ?? (talk.additional ? '3 / 4' : '4 / 3') }}>
+                          <Image src={src} alt={talk.imageAlt?.[i] ?? talk.title + ' — photo ' + (i + 1)}
+                            fill sizes="(max-width: 1024px) 90vw, 420px"
+                            className="object-contain" />
+                        </a>
+                      ))}
+                    </div>
+                  )}
+                  <div className={talk.image ? "lg:col-span-7 space-y-3" : "lg:col-span-12 space-y-3"}>
                     <div className="space-y-1">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${talk.badgeColor}`}>
+                        <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${talk.badgeColor || 'text-link bg-inset border-divider'}`}>
                           {talk.type}
                         </span>
-                        <span className="text-xs text-slate-300 font-medium">
-                          {talk.role}
+                        <span className="text-xs text-copy font-medium">
+                          {talk.role}{!talk.location?.includes(talk.year) && ' · ' + talk.year}
                         </span>
                       </div>
-                      <h3 className="text-base sm:text-lg font-bold text-white leading-snug">
+                      <h3 className="text-base sm:text-lg font-bold text-heading leading-snug">
                         {talk.title}
                       </h3>
-                      <p className="text-xs font-semibold text-indigo-300">
+                      <p className="text-xs font-semibold text-link">
                         {talk.event}
                       </p>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-3 text-xs text-slate-400">
+                    {talk.location && <div className="flex flex-wrap items-center gap-3 text-xs text-copy">
                       <span className="flex items-center gap-1.5">
-                        <FaMapMarkerAlt className="text-sky-400" />
+                        <FaMapMarkerAlt className="text-link" />
                         {talk.location}
                       </span>
-                    </div>
+                    </div>}
 
-                    <p className="text-xs text-slate-300 leading-relaxed bg-[#141E33]/50 p-3.5 rounded-xl border border-white/5">
+                    {talk.description && <p className="text-xs text-copy leading-relaxed bg-inset p-3.5 rounded-xl border border-divider">
                       {talk.description}
-                    </p>
+                    </p>}
 
                     <div className="flex flex-wrap gap-1.5 pt-1">
                       {talk.topics.map((t, tIdx) => (
                         <span
                           key={tIdx}
-                          className="bg-[#141E33] text-slate-300 px-2 py-0.5 rounded text-[11px] border border-white/5"
+                          className="bg-inset text-copy px-2 py-0.5 rounded text-[11px] border border-divider"
                         >
                           {t}
                         </span>

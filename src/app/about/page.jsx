@@ -1,16 +1,15 @@
 'use client';
 
+import PhotoStory from './PhotoStory';
+
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 import { 
-  FaUser, 
   FaBrain, 
   FaCode, 
   FaGraduationCap, 
-  FaFlask, 
   FaGlobeAfrica, 
   FaBuilding,
-  FaMicrophone,
   FaArrowRight
 } from 'react-icons/fa';
 
@@ -100,68 +99,43 @@ export default function About() {
       variants={staggerContainer}
       className="w-full space-y-14 pb-16"
     >
-      {/* 1. PAGE HEADER */}
-      <motion.div variants={fadeInUp} className="space-y-4">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-sky-500/10 text-sky-400 border border-sky-500/20">
-            <FaUser className="text-xl" />
-          </div>
-          <div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-              About Me
-            </h1>
-            <p className="text-xs sm:text-sm text-slate-400 font-medium">
-              Background, research philosophy, and technical direction
-            </p>
-          </div>
-        </div>
-
-        {/* Narrative Framing Box */}
-        <div className="bg-[#0F172A]/80 p-6 sm:p-8 rounded-2xl border border-white/10 space-y-4">
-          <p className="text-slate-200 text-base sm:text-lg leading-relaxed font-medium">
-            I am a Research Software Engineer and Computational Neuroscientist working at the intersection of neuroscience, software engineering, and scientific computing.
-          </p>
-          <p className="text-slate-300 text-xs sm:text-sm leading-relaxed">
-            My work focuses on transforming complex scientific workflows into reliable software platforms that improve how researchers collect, analyze, monitor, and share data. Combining an M.Sc. in Neuroscience with extensive software development experience, I bring both domain knowledge and engineering rigor to research challenges.
-          </p>
-        </div>
-      </motion.div>
+      <PhotoStory />
 
       {/* 2. THE INTERSECTION (NARRATIVE OVERVIEW) */}
       <motion.section variants={fadeInUp} className="space-y-6">
-        <div className="border-b border-white/10 pb-3">
-          <span className="text-xs font-semibold text-sky-400 uppercase tracking-wider block mb-1">
+        <div className="border-b border-divider pb-3">
+          <span className="text-xs font-semibold text-link uppercase tracking-wider block mb-1">
             Background & Perspective
           </span>
-          <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
-            Bridging Neuroscience and Software Engineering
+          <h2 className="text-xl sm:text-2xl font-bold text-heading tracking-tight">
+            How I lead research and technology teams
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs sm:text-sm text-slate-300 leading-relaxed">
-          <div className="bg-[#0F172A]/60 p-6 rounded-2xl border border-white/5 space-y-3">
-            <h3 className="font-bold text-white text-sm sm:text-base flex items-center gap-2">
-              <FaBrain className="text-sky-400" />
-              Scientific Domain Context
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm sm:text-base text-copy leading-relaxed">
+          <div className="bg-panel p-6 rounded-lg border border-divider space-y-3">
+            <h3 className="font-bold text-heading text-sm sm:text-base flex items-center gap-2">
+              <FaBrain className="text-link" />
+              Research priorities
             </h3>
             <p>
-              In computational neuroscience and neuroimaging, data pipelines are notoriously complex—often involving multi-gigabyte 3D volumes, specialized preprocessing toolchains (FSL, FreeSurfer, ANTs), and multi-day compute jobs across distributed HPC nodes.
+              A brain scan can take days to process. When an analysis fails, researchers need to know which step went wrong and whether they can reuse earlier results.
             </p>
             <p>
-              Having conducted volumetric brain research and published peer-reviewed findings in neurodegenerative disorders and morphometry, I understand the friction points researchers face when dealing with pipeline crashes, unstandardized data formats, and manual log inspection.
+              My experience analysing brain volumes led me to focus on making these problems easier to diagnose. At Brainlife.io, I developed tools for tracking jobs and investigating failures.
             </p>
           </div>
 
-          <div className="bg-[#0F172A]/60 p-6 rounded-2xl border border-white/5 space-y-3">
-            <h3 className="font-bold text-white text-sm sm:text-base flex items-center gap-2">
-              <FaCode className="text-indigo-300" />
-              Engineering Discipline
+          <div className="bg-panel p-6 rounded-lg border border-divider space-y-3">
+            <h3 className="font-bold text-heading text-sm sm:text-base flex items-center gap-2">
+              <FaCode className="text-link" />
+              Training and collaboration
             </h3>
             <p>
-              I apply modern software engineering principles—version control, continuous integration, containerization, observability, and intuitive UI design—to scientific computing problems.
+              In Kigali, I guided 18 researchers through organising MRI scans with ezBIDS and running analyses on brainlife.io.
             </p>
             <p>
-              Whether it is building an ELK-backed error monitoring dashboard for Brainlife.io, developing a companion mobile app for remote pipeline oversight, or creating digital applicant assessment systems for the African Brain Data Network, my goal is to build software that is stable, usable, and impactful.
+              As an OxCIN Global Scholar, I also introduced participants to training and research opportunities at Oxford during a session with Professor Saad Jbabdi.
             </p>
           </div>
         </div>
@@ -169,11 +143,11 @@ export default function About() {
 
       {/* 3. CORE FOCUS AREAS */}
       <motion.section variants={fadeInUp} className="space-y-6">
-        <div className="border-b border-white/10 pb-3">
-          <span className="text-xs font-semibold text-indigo-400 uppercase tracking-wider block mb-1">
+        <div className="border-b border-divider pb-3">
+          <span className="text-xs font-semibold text-link uppercase tracking-wider block mb-1">
             Focus Areas
           </span>
-          <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+          <h2 className="text-xl sm:text-2xl font-bold text-heading tracking-tight">
             Areas of Specialization
           </h2>
         </div>
@@ -184,24 +158,24 @@ export default function About() {
             return (
               <div
                 key={index}
-                className="bg-[#0F172A]/70 rounded-2xl p-6 border border-white/10 hover:border-white/20 transition-all flex flex-col justify-between space-y-4"
+                className="bg-panel rounded-lg p-6 border border-divider hover:border-divider transition-all flex flex-col justify-between space-y-4"
               >
                 <div className="space-y-3">
-                  <div className="p-2.5 rounded-xl bg-white/5 text-sky-400 w-fit border border-white/5">
+                  <div className="p-2.5 rounded-xl bg-inset text-link w-fit border border-divider">
                     <Icon className="text-xl" />
                   </div>
-                  <h3 className="text-base font-bold text-white leading-snug">
+                  <h3 className="text-base font-bold text-heading leading-snug">
                     {area.title}
                   </h3>
-                  <p className="text-xs text-slate-300 leading-relaxed">
+                  <p className="text-xs text-copy leading-relaxed">
                     {area.description}
                   </p>
                 </div>
 
-                <div className="pt-3 border-t border-white/5 space-y-2">
+                <div className="pt-3 border-t border-divider space-y-2">
                   {area.highlights.map((h, hIdx) => (
-                    <div key={hIdx} className="flex items-start gap-2 text-xs text-slate-400">
-                      <span className="w-1.5 h-1.5 rounded-full bg-sky-400 mt-1.5 shrink-0" />
+                    <div key={hIdx} className="flex items-start gap-2 text-xs text-copy">
+                      <span className="w-1.5 h-1.5 rounded-full bg-link mt-1.5 shrink-0" />
                       <span>{h}</span>
                     </div>
                   ))}
@@ -214,18 +188,18 @@ export default function About() {
 
       {/* 4. CAREER MILESTONES */}
       <motion.section variants={fadeInUp} className="space-y-6">
-        <div className="border-b border-white/10 pb-3 flex items-center justify-between">
+        <div className="border-b border-divider pb-3 flex items-center justify-between">
           <div>
-            <span className="text-xs font-semibold text-emerald-400 uppercase tracking-wider block mb-1">
+            <span className="text-xs font-semibold text-link uppercase tracking-wider block mb-1">
               Timeline
             </span>
-            <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+            <h2 className="text-xl sm:text-2xl font-bold text-heading tracking-tight">
               Roles & Milestones
             </h2>
           </div>
           <Link
             href="/experience"
-            className="text-xs font-semibold text-sky-400 hover:text-sky-300 flex items-center gap-1.5 transition-colors"
+            className="text-xs font-semibold text-link hover:text-link flex items-center gap-1.5 transition-colors"
           >
             <span>Detailed Experience</span>
             <FaArrowRight className="text-[10px]" />
@@ -238,18 +212,18 @@ export default function About() {
             return (
               <div
                 key={idx}
-                className="bg-[#0F172A]/70 p-5 rounded-2xl border border-white/10 space-y-2"
+                className="bg-panel p-5 rounded-lg border border-divider space-y-2"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <h3 className="text-sm font-bold text-white">{milestone.role}</h3>
-                    <p className="text-xs text-sky-300/90 font-medium">{milestone.organization}</p>
+                    <h3 className="text-sm font-bold text-heading">{milestone.role}</h3>
+                    <p className="text-xs text-link font-medium">{milestone.organization}</p>
                   </div>
-                  <span className="text-[11px] text-slate-400 bg-white/5 px-2 py-0.5 rounded border border-white/5 shrink-0 font-mono">
+                  <span className="text-[11px] text-copy bg-inset px-2 py-0.5 rounded border border-divider shrink-0 font-mono">
                     {milestone.period}
                   </span>
                 </div>
-                <p className="text-xs text-slate-300 leading-relaxed pt-1">
+                <p className="text-xs text-copy leading-relaxed pt-1">
                   {milestone.summary}
                 </p>
               </div>
@@ -260,37 +234,37 @@ export default function About() {
 
       {/* 5. ACADEMIC FOUNDATION */}
       <motion.section variants={fadeInUp} className="space-y-6">
-        <div className="bg-[#0F172A]/80 p-6 sm:p-8 rounded-2xl border border-white/10 space-y-4">
-          <div className="flex items-center gap-2.5 pb-2 border-b border-white/10">
-            <FaGraduationCap className="text-xl text-sky-400" />
-            <h2 className="text-lg sm:text-xl font-bold text-white">
+        <div className="bg-panel p-6 sm:p-8 rounded-lg border border-divider space-y-4">
+          <div className="flex items-center gap-2.5 pb-2 border-b border-divider">
+            <FaGraduationCap className="text-xl text-link" />
+            <h2 className="text-lg sm:text-xl font-bold text-heading">
               Academic Background
             </h2>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="bg-[#141E33]/60 p-4 rounded-xl border border-white/5 space-y-1">
-              <span className="text-[11px] text-teal-300 font-semibold uppercase tracking-wider block">Master's Degree</span>
-              <p className="text-xs sm:text-sm font-bold text-white">M.Sc. Information Technology</p>
-              <p className="text-xs text-slate-400">Miva Open University (2026–2027)</p>
+            <div className="bg-inset p-4 rounded-xl border border-divider space-y-1">
+              <span className="text-[11px] text-link font-semibold uppercase tracking-wider block">Master's Degree</span>
+              <p className="text-sm sm:text-base font-bold text-heading">M.Sc. Information Technology</p>
+              <p className="text-xs text-copy">Miva Open University (2026–2027)</p>
             </div>
 
-            <div className="bg-[#141E33]/60 p-4 rounded-xl border border-white/5 space-y-1">
-              <span className="text-[11px] text-indigo-300 font-semibold uppercase tracking-wider block">Oxford Scholar</span>
-              <p className="text-xs sm:text-sm font-bold text-white">Wings Global Scholar</p>
-              <p className="text-xs text-slate-400">University of Oxford (2025–2026)</p>
+            <div className="bg-inset p-4 rounded-xl border border-divider space-y-1">
+              <span className="text-[11px] text-link font-semibold uppercase tracking-wider block">Oxford Scholar</span>
+              <p className="text-sm sm:text-base font-bold text-heading">Wings Global Scholar</p>
+              <p className="text-xs text-copy">University of Oxford (2025–2026)</p>
             </div>
 
-            <div className="bg-[#141E33]/60 p-4 rounded-xl border border-white/5 space-y-1">
-              <span className="text-[11px] text-sky-400 font-semibold uppercase tracking-wider block">Graduate Degree</span>
-              <p className="text-xs sm:text-sm font-bold text-white">M.Sc. Neuroscience</p>
-              <p className="text-xs text-slate-400">University of Port Harcourt (2021–2023)</p>
+            <div className="bg-inset p-4 rounded-xl border border-divider space-y-1">
+              <span className="text-[11px] text-link font-semibold uppercase tracking-wider block">Graduate Degree</span>
+              <p className="text-sm sm:text-base font-bold text-heading">M.Sc. Neuroscience</p>
+              <p className="text-xs text-copy">University of Port Harcourt (2021–2023)</p>
             </div>
 
-            <div className="bg-[#141E33]/60 p-4 rounded-xl border border-white/5 space-y-1">
-              <span className="text-[11px] text-purple-400 font-semibold uppercase tracking-wider block">Undergraduate Degree</span>
-              <p className="text-xs sm:text-sm font-bold text-white">B.Sc. Anatomy</p>
-              <p className="text-xs text-slate-400">University of Port Harcourt (2014–2019)</p>
+            <div className="bg-inset p-4 rounded-xl border border-divider space-y-1">
+              <span className="text-[11px] text-link font-semibold uppercase tracking-wider block">Undergraduate Degree</span>
+              <p className="text-sm sm:text-base font-bold text-heading">B.Sc. Anatomy</p>
+              <p className="text-xs text-copy">University of Port Harcourt (2014–2019)</p>
             </div>
           </div>
         </div>
