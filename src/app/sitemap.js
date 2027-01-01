@@ -1,5 +1,5 @@
 export default function sitemap() {
-  const baseUrl = 'https://patrickfilima.com';
+  const baseUrl = 'https://filimapatrick.com';
   
   // Define all your routes
   const routes = [

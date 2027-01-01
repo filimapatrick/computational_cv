@@ -14,7 +14,7 @@ export const metadata = {
   authors: [{ name: "Patrick Filima" }],
   creator: "Patrick Filima",
   publisher: "Patrick Filima",
-  metadataBase: new URL('https://patrickfilima.com'),
+  metadataBase: new URL('https://filimapatrick.com'),
   icons: {
     icon: '/patrick.jpeg',
     shortcut: '/patrick.jpeg',
@@ -23,7 +23,7 @@ export const metadata = {
   openGraph: {
     title,
     description,
-    url: "https://patrickfilima.com",
+    url: "https://filimapatrick.com",
     siteName: "Patrick Filima Portfolio",
     images: [
       {
