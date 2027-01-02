@@ -228,7 +228,6 @@ const talksAndPresentations = [
   {
     year: '2026',
     title: 'What Survives the Blur?',
-    description: 'I presented my research on which measurements of brain structure remain reliable as MRI scans lose detail. I showed how I used controlled blurring, clinical scans from Nigeria and Bayesian modelling to investigate that question.',
     image: '/talks/oxcin-blur.webp',
     event: 'OxCIN Symposium, University of Oxford',
     location: 'Oxford, UK',
@@ -287,7 +286,7 @@ const talksAndPresentations = [
     topics: ['Scientific Python', 'Neuroinformatics', 'Workflow Automation', 'ABDN Kenya']
   },
   {
-    year: '2024',
+    year: '2023',
     title: 'Software Tools in Neuroimaging: Empowering African Youths in Research',
     event: 'ABDN Brain Awareness Week 2024 — Ignatius Ajuru University',
     location: 'Port Harcourt, Nigeria (March 22, 2024)',
@@ -299,7 +298,7 @@ const talksAndPresentations = [
     topics: ['Software Tools', 'Neuroimaging Research', 'Computer Science', 'Open Science']
   },
   {
-    year: '2024',
+    year: '2025',
     title: 'African Brain Data Infrastructure & FAIR Principles: Built for Rigor, Ready for Reuse',
     event: 'African Brain Data Network (ABDN) Regional Symposium',
     location: 'Virtual / Regional Summit',
