@@ -17,10 +17,11 @@ const photos = [
 
 const work = [
   {
-    category: 'Programme management', title: 'ABDN Fellowship',
+    category: 'Programme management', title: 'ABDN Annual Program',
+    role: 'Technical Program Manager, Organiser & Faculty Member · 2023–2026',
     summary: '1,000+ applicants across 50 African countries.',
     photo: '/talks/lagos_2025.png', position: '50%', caption: 'African Brain Data Network Workshop, Lagos, 2025',
-    detail: 'I led development of the African Brain Data Network’s fellowship review platform. Regional reviewers could score applications against shared criteria, and programme leads could follow progress across review stages.',
+    detail: 'From 2023 to 2026, I managed the technical delivery of the African Brain Data Network’s annual program and helped organise each edition. As a faculty member, I taught hands-on sessions every year, including workshops on Python and MRI data analysis. I also led the development of the platform used to review applications from more than 1,000 people across 50 African countries.',
     href: '/experience', action: 'Explore my leadership roles'
   },
   {
@@ -104,6 +105,7 @@ export default function Home() {
               </span>
               <small>{entry.category}</small>
               <strong>{entry.title}</strong>
+              {entry.role && <span className="mb-2 text-[0.9em] font-medium leading-snug text-[#775012]">{entry.role}</span>}
               {entry.summary}
             </button>
           ))}
@@ -115,6 +117,7 @@ export default function Home() {
             <div>
               <small>{item.caption}</small>
               <h2 id="story">{item.title}</h2>
+              {item.role && <p className="mb-3 font-semibold text-[#775012]">{item.role}</p>}
               <p>{item.detail}</p>
               <Link href={item.href}>{item.action} <FiArrowUpRight/></Link>
             </div>
